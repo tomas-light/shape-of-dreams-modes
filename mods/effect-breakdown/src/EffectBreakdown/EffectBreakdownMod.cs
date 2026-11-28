@@ -20,6 +20,7 @@ namespace EffectBreakdown
         private void OnDestroy()
         {
             harmony.UnpatchAll(harmony.Id);
+            TooltipScrollPatch.Clear();
             if (_active == this)
                 _active = null;
             CooldownSources.Clear();
