@@ -1,7 +1,7 @@
 {
-  "id": "com.pikac.constellationviewer",
+  "id": "com.tomas-light.constellationviewer",
   "name": "Constellation Viewer",
-  "author": "pikac",
-  "modVer": "1.0.1",
+  "author": "tomas-light",
+  "modVer": "1.0.2",
   "assemblies": ["lib/ConstellationViewer.dll"]
 }

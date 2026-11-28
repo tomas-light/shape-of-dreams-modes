@@ -16,7 +16,6 @@ function Pack-Mod([string] $ProjectName, [string] $PackageName, [string] $AboutP
     $project = Join-Path $source "$ProjectName.csproj"
     $assembly = Join-Path $source "bin\Release\netstandard2.1\$ProjectName.dll"
     $metadata = Join-Path $modRoot $AboutPath
-    $version = (Get-Content -LiteralPath (Join-Path $metadata 'metadata.json') -Raw | ConvertFrom-Json).modVer
 
     dotnet build $project --configuration Release "-p:GameDir=$GameDir"
     if ($LASTEXITCODE -ne 0) { throw "$ProjectName build failed." }
@@ -25,9 +24,9 @@ function Pack-Mod([string] $ProjectName, [string] $PackageName, [string] $AboutP
     $about = Join-Path $mod 'about'
     $library = Join-Path $mod 'lib'
     New-Item -ItemType Directory -Force -Path $about, $library | Out-Null
-    foreach ($file in @('metadata.json', 'description.txt')) {
-        Copy-Item -LiteralPath (Join-Path $metadata $file) -Destination $about
-    }
+    Copy-Item -LiteralPath (Join-Path $metadata 'metadata.json') -Destination $about
+    $version = (Get-Content -LiteralPath (Join-Path $about 'metadata.json') -Raw | ConvertFrom-Json).modVer
+    & (Join-Path $repoRoot 'mods/scripts/Write-ModDescription.ps1') -SourceAbout $metadata -PackageAbout $about -Version $version
     foreach ($file in @('preview.png', 'icon.png')) {
         $image = Join-Path $metadata $file
         if (Test-Path -LiteralPath $image -PathType Leaf) {

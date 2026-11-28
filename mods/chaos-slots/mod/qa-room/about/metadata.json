@@ -1,7 +1,7 @@
 {
-  "id": "com.pikac.chaosslots.qaroom",
+  "id": "com.tomas-light.chaosslots.qaroom",
   "name": "Chaos Slots Test Room",
-  "author": "pikac",
-  "modVer": "0.9.0",
+  "author": "tomas-light",
+  "modVer": "0.9.1",
   "assemblies": ["lib/ChaosSlots.QaRoom.dll"]
 }

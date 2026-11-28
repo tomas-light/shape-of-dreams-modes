@@ -34,6 +34,10 @@ Install the .NET 10 SDK and the Steam edition of Shape of Dreams. Run the comman
 
 The scripts look for the game in the default Steam library. To use another library, append `-GameDir "D:\SteamLibrary\steamapps\common\Shape of Dreams"` to the command or set `SOD_GAME_DIR`. The scripts put the mod folders and versioned ZIP archives in `artifacts/`. Copy the mod folder into the game's `Mods` directory and enable it in the main menu.
 
+При упаковке номер из поля `modVer` манифеста добавляется в начало описания мода. Его видно в меню «Моды».
+
+Packaging adds the manifest’s `modVer` to the top of the description, where it appears in the in-game Mods menu.
+
 ## Проверка и публикация Chaos Slots
 
 ### Локальная проверка
