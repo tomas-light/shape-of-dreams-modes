@@ -1,5 +1,72 @@
 # Изменения для Steam Workshop / Steam Workshop changelog
 
+## Effect Breakdown 1.0.3
+
+**Русский**
+
+- Длинные описания воспоминаний и эссенций теперь можно прокручивать, если они выходят за пределы экрана. На геймпаде используйте правый стик.
+- У колодца наведите курсор на слот и прокручивайте описание колесом мыши. Масштаб камеры сохраняется.
+
+**English**
+
+- Long Memory and Essence tooltips can now be scrolled when they extend beyond the screen. On a controller, use the right stick.
+- At the well, hover over the item’s slot and scroll the description with the mouse wheel. The camera stays at the same zoom.
+
+**Deutsch**
+
+- Lange Tooltips für Erinnerungen und Essenzen lassen sich jetzt scrollen, wenn sie über den Bildschirmrand hinausragen. Am Controller geht das mit dem rechten Stick.
+- Fahre am Brunnen mit dem Mauszeiger über den Gegenstandsplatz und scrolle die Beschreibung mit dem Mausrad. Der Kamerazoom bleibt unverändert.
+
+**Español (Latinoamérica)**
+
+- Ahora puedes desplazar las descripciones largas de recuerdos y esencias cuando se salen de la pantalla. Si usas un control, mueve la palanca derecha.
+- En el pozo, coloca el cursor sobre la ranura del objeto y usa la rueda del mouse para desplazar la descripción. El zoom de la cámara se mantiene.
+
+**Français**
+
+- Il est désormais possible de faire défiler les infobulles des souvenirs et des essences quand elles dépassent de l’écran. À la manette, utilisez le stick droit.
+- Au puits, placez le curseur sur l’emplacement de l’objet et faites défiler la description avec la molette. Le zoom de la caméra reste au même niveau.
+
+**Italiano**
+
+- Ora puoi scorrere le descrizioni lunghe di ricordi ed essenze quando vanno oltre i bordi dello schermo. Con il controller, usa la levetta destra.
+- Al pozzo, passa il cursore sullo slot dell’oggetto e scorri la descrizione con la rotellina del mouse. Lo zoom della telecamera resta invariato.
+
+**日本語**
+
+- 記憶やエッセンスの説明が画面に収まらない場合は、縦にスクロールできるようになりました。コントローラーでは右スティックを使います。
+- 井戸では、アイテムのスロットにカーソルを合わせてマウスホイールを回すと、カメラの倍率を変えずに説明をスクロールできます。
+
+**한국어**
+
+- 화면에 다 들어오지 않는 긴 기억과 정수 설명을 이제 스크롤할 수 있습니다. 컨트롤러에서는 오른쪽 스틱을 사용하세요.
+- 우물에서는 아이템 슬롯에 커서를 올리고 마우스 휠로 설명을 스크롤할 수 있습니다. 카메라 확대 수준은 그대로 유지됩니다.
+
+**Polski**
+
+- Długie opisy wspomnień i esencji można teraz przewijać, gdy wykraczają poza ekran. Na kontrolerze użyj prawego drążka.
+- Przy studni najedź kursorem na pole przedmiotu i przewijaj opis kółkiem myszy. Przybliżenie kamery pozostanie bez zmian.
+
+**Português (Brasil)**
+
+- Agora você pode rolar as descrições longas de memórias e essências quando elas passam dos limites da tela. No controle, use o analógico direito.
+- No poço, passe o cursor sobre o espaço do item e use a roda do mouse para rolar a descrição. O zoom da câmera permanece o mesmo.
+
+**Türkçe**
+
+- Anı ve özlerin ekrana sığmayan uzun açıklamaları artık kaydırılabiliyor. Oyun kumandasında sağ çubuğu kullan.
+- Kuyuda imleci eşyanın yuvasına getir ve fare tekerleğiyle açıklamayı kaydır. Kameranın yakınlaştırma düzeyi aynı kalır.
+
+**简体中文**
+
+- 记忆和精华的说明超出屏幕时，现在可以滚动查看。使用手柄时，可用右摇杆滚动。
+- 在井边，将鼠标悬停在物品槽上，用滚轮滚动说明。镜头缩放保持不变。
+
+**繁體中文**
+
+- 記憶和精華的說明超出螢幕時，現在可以捲動查看。使用控制器時，可用右類比搖桿捲動。
+- 在井邊，把滑鼠游標移到物品欄位上，用滾輪捲動說明。鏡頭縮放維持原樣。
+
 ## Effect Breakdown 1.0.1
 
 **Русский**

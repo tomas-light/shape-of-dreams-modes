@@ -20,7 +20,7 @@ $mod = Join-Path $artifacts 'EffectBreakdown'
 $about = Join-Path $mod 'about'
 $library = Join-Path $mod 'lib'
 New-Item -ItemType Directory -Force -Path $about, $library | Out-Null
-foreach ($file in @('metadata.json', 'preview.png', 'icon.png')) {
+foreach ($file in @('metadata.json', 'preview.png', 'icon.png', 'publishedfileid.txt')) {
     Copy-Item -LiteralPath (Join-Path $metadata $file) -Destination $about
 }
 $version = (Get-Content -LiteralPath (Join-Path $about 'metadata.json') -Raw | ConvertFrom-Json).modVer
