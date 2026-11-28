@@ -1,0 +1,12 @@
+[h2]Русский[/h2]
+
+Создайте приватное лобби на четверых через [b]Отправиться вместе → Создать P2P лобби[/b]. Пригласите друзей через обычное окно Steam. Игровой трафик идёт по IP-адресу хоста в вашей приватной сети. Установите мод у всех игроков.
+
+[h2]English[/h2]
+
+Create a private lobby for up to four players from the co-op menu with [b]Create P2P Lobby[/b]. Invite your friends through the regular Steam overlay. Gameplay connects to the host's IP address on your private network. All players need the mod.
+
+[h2]Демонстрация / Gameplay[/h2]
+
+В лобби нажмите кнопку приглашения друга и выберите его в оверлее Steam.
+In the lobby, click the invite button and select your friend in the Steam overlay.

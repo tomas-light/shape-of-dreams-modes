@@ -1,0 +1,7 @@
+{
+  "id": "com.tomas-light.directcoop",
+  "name": "Direct Co-op",
+  "author": "tomas-light",
+  "modVer": "0.1.2",
+  "assemblies": ["lib/DirectCoop.dll"]
+}
