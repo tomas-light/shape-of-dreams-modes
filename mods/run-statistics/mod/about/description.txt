@@ -1,0 +1,22 @@
+[h2]Русский[/h2]
+
+Нажмите [b]«Статистика»[/b] на панели характеристик во время забега. Сравните урон и лечение в «Сводке», посмотрите расход щитов по получателям на вкладке «Щиты» или посмотрите доход и общее число убийств и ассистов на вкладке «Бой и добыча». На экране итогов кнопка «Статистика» слева от «Продолжить» открывает те же три вкладки. Нажмите на блок щитов, чтобы сразу перейти к разбивке по получателям. Чтобы закрыть окно, нажмите Esc.
+
+На экране итогов наведите курсор на значок эссенции, чтобы увидеть сохранённые бонусы. «Эссенция хищника» показывает те же прибавки к силе способностей, урону от атаки и максимальному здоровью, что и во время забега.
+
+Хост с модом передаёт каждому игроку с модом статистику всей команды, включая тех, кто играет без мода. Если у хоста мод не установлен, вместо значений щитов стоят прочерки. При продолжении забега без сохранённой истории щитов процент расхода скрыт. В итогах щиты показаны отдельно и очков не добавляют.
+
+[h2]English[/h2]
+
+Click [b]Statistics[/b] on the character stats panel during a run. Compare damage and healing in Overview, check shield use by recipient in Shields, or check your income and combined kill and assist count in Combat & loot. On the results screen, the [b]Statistics[/b] button to the left of [b]Continue[/b] opens the same three tabs. Click the shield panel to go straight to the breakdown by recipient. Press Esc to close the window.
+
+Hover over an essence icon on the results screen to see its saved bonuses. Essence of Predation shows the same bonuses to Ability Power, Attack Damage, and Max Health as during the run.
+
+A host with the mod sends team stats to each player who has it installed. The table includes players without the mod. If the host doesn’t have the mod, dashes replace shield values. When resuming a run without saved shield history, percentages stay hidden. Shields appear separately in the results and award no points.
+
+[h2]Демонстрация / Gameplay[/h2]
+
+Вкладки статистики в тестовой комнате
+Statistics tabs in the test room
+
+[img]https://raw.githubusercontent.com/tomas-light/shape-of-dreams-modes/main/mods/run-statistics/images/run-statistics-demo.gif[/img]

@@ -1,0 +1,7 @@
+{
+  "id": "com.tomas-light.runstatistics.qaroom",
+  "name": "Run Statistics Test Room",
+  "author": "tomas-light",
+  "modVer": "0.1.2",
+  "assemblies": ["lib/RunStatistics.QaRoom.dll"]
+}

@@ -28,6 +28,22 @@ Install the .NET 10 SDK and the Steam edition of Shape of Dreams. Run the comman
 
 Результат / Output in `artifacts/` — `EffectBreakdown`.
 
+## Run Statistics
+
+```bat
+.\mods\run-statistics\scripts\Pack-Mod.cmd
+```
+
+Результат / Output in `artifacts/` — `RunStatistics`, `RunStatisticsTestRoom`.
+
+Для обычной игры установите только `RunStatistics`. Чтобы собрать только основной мод, добавьте к команде `-SkipTestRoom`.
+
+Для локальной проверки установите оба мода, включите их на отдельном локальном профиле с именем «Chaos Slots QA» без облачной синхронизации и начните новый одиночный забег. В первом зале нажмите F8. Герой и временно призванное существо получат щиты и тестовый урон. После истечения щитов сверьте вкладку «Щиты» с записью `[Run Statistics QA]` в `Player.log`. Отключите `RunStatisticsTestRoom` перед обычной игрой.
+
+For normal play, install only `RunStatistics`. Add `-SkipTestRoom` to build just the main mod.
+
+For a local test, install both mods, enable them on a local profile named "Chaos Slots QA" with cloud sync disabled, and start a fresh solo run. In the first room, press F8. The hero and a temporary summon receive shields and take test damage. Once the shields expire, compare the Shields tab with the `[Run Statistics QA]` entry in `Player.log`. Disable `RunStatisticsTestRoom` before normal play.
+
 ## Direct Co-op
 
 ```bat

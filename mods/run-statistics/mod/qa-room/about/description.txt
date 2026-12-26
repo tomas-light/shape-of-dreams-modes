@@ -1,0 +1,5 @@
+[h2]Русский[/h2]
+Для проверки Run Statistics включите оба мода на отдельном локальном профиле с именем «Chaos Slots QA» без облачной синхронизации и начните новый одиночный забег. В стартовом зале нажмите F8. Герой и временный призыв получают щиты и тестовый урон. После истечения щитов проверьте запись [Run Statistics QA] в Player.log. Отключите тестовую комнату перед обычной игрой.
+
+[h2]English[/h2]
+Enable both this mod and Run Statistics on a local profile named "Chaos Slots QA" with cloud sync disabled. Start a fresh solo run and press F8 in the starting room. The hero and a temporary summon receive shields and test damage. After the shields expire, check Player.log for [Run Statistics QA]. Disable the test room before normal play.
