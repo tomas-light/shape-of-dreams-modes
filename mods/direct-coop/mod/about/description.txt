@@ -1,109 +1,59 @@
 [h2]Русский[/h2]
 
-Бывало, что хост уже загрузился в мир, а вы всё ещё смотрите на экран загрузки? Монстры тем временем успевают напасть, и, когда вы наконец получаете управление, ваш персонаж уже потерял большую часть здоровья.
+Создайте приватное P2P-лобби для 1–4 игроков и пригласите друзей через Steam. Установите одну версию мода у всех участников. Игра использует Steam для прямого соединения или ретрансляции. При входе в комнату каждый видит, кто ещё загружается. Хост может продолжать ждать или отключить задержавшегося гостя.
 
-Direct Co-op подключает игроков напрямую к IP-адресу хоста. Если задержка при входе связана с сетевым маршрутом, прямое подключение может её сократить.
-
-Выберите [b]Создать P2P лобби[/b] и пригласите друзей через Steam. До четырёх игроков в общей приватной сети.
+При создании лобби выберите «Форму снов» или «Лимб». Для игры в «Лимбе» у каждого участника должен быть открыт этот режим.
 
 [h2]English[/h2]
 
-Ever had the host load into the world while you were still stuck on the loading screen? Monsters can start attacking before you can move, leaving your character with most of their health gone by the time you take control.
+Create a private P2P lobby for 1–4 players and invite friends through Steam. Everyone needs the same mod version. Steam connects peers directly or through a relay. On room entry everyone sees who is still loading. The host can keep waiting or disconnect a delayed guest.
 
-Direct Co-op connects players directly to the host’s IP address. If the network route is slowing you down, a direct connection can help you get into the game sooner.
-
-Use [b]Create P2P Lobby[/b] and invite friends through Steam. Play with up to four people on the same private network.
+Choose Shape of Dreams or Limbo when creating the lobby. Everyone needs to have unlocked Limbo to play it.
 
 [h2]Deutsch[/h2]
 
-Ist der Host schon in der Spielwelt, während du noch den Ladebildschirm siehst? Die Monster greifen bereits an, und sobald du deine Figur steuern kannst, hat sie schon einen Großteil ihrer Lebenspunkte verloren.
-
-Direct Co-op verbindet alle Spieler direkt mit der IP-Adresse des Hosts. Wenn der Netzwerkweg für die Verzögerung verantwortlich ist, kann eine direkte Verbindung den Einstieg ins Spiel beschleunigen.
-
-Private Lobbys für bis zu vier Spieler im selben privaten Netzwerk. Einladungen über Steam.
+Erstelle eine private P2P-Lobby für bis zu vier Spieler und lade Freunde über Steam ein. Alle benötigen dieselbe Mod-Version. Beim Raumwechsel sehen alle, wer noch lädt.
 
 [h2]Español (Latinoamérica)[/h2]
 
-¿Te ha pasado que el anfitrión ya está en el mundo mientras tú sigues en la pantalla de carga? Los monstruos empiezan a atacar y, cuando por fin puedes controlar a tu personaje, ya perdió gran parte de su salud.
-
-Direct Co-op conecta a los jugadores directamente a la dirección IP del anfitrión. Si la demora se debe a la ruta de red, una conexión directa puede ayudarte a entrar antes a la partida.
-
-Salas privadas para hasta cuatro jugadores en la misma red privada. Invitaciones por Steam.
+Crea una sala P2P privada para hasta cuatro jugadores e invita a tus amigos por Steam. Todos necesitan la misma versión del mod. Al entrar en cada sala, el grupo ve quién sigue cargando.
 
 [h2]Français[/h2]
 
-L’hôte est déjà dans le monde alors que vous êtes encore sur l’écran de chargement. Ça vous est déjà arrivé ? Les monstres peuvent attaquer entre-temps et, quand vous prenez enfin les commandes, votre personnage a déjà perdu une bonne partie de ses points de vie.
-
-Direct Co-op relie les joueurs directement à l’adresse IP de l’hôte. Si le trajet des données sur le réseau est en cause, cette connexion directe peut vous faire entrer plus vite dans la partie.
-
-Salons privés jusqu’à quatre joueurs sur le même réseau privé. Invitations via Steam.
+Créez un salon P2P privé pour quatre joueurs maximum et invitez vos amis via Steam. Utilisez tous la même version du mod. À chaque changement de salle, tout le groupe voit qui est encore en chargement.
 
 [h2]Italiano[/h2]
 
-Ti è mai capitato che l’host fosse già nel mondo di gioco mentre tu eri ancora alla schermata di caricamento? Nel frattempo i mostri iniziano ad attaccare e, quando finalmente puoi muoverti, il tuo personaggio ha già perso gran parte della salute.
-
-Direct Co-op collega i giocatori direttamente all’indirizzo IP dell’host. Se il ritardo dipende dal percorso di rete, una connessione diretta può aiutarti a entrare prima in partita.
-
-Lobby private per quattro giocatori sulla stessa rete privata. Inviti tramite Steam.
+Crea una lobby P2P privata per un massimo di quattro giocatori e invita gli amici tramite Steam. Tutti devono usare la stessa versione della mod. Entrando in una stanza, il gruppo vede chi sta ancora caricando.
 
 [h2]日本語[/h2]
 
-ホストはもうゲームの世界に入っているのに、自分はまだロード画面のまま、ということはありませんか？ その間にモンスターが襲ってきて、ようやく操作できるようになった頃には、キャラクターの体力が大きく削られていることもあります。
-
-Direct Co-opでは、各プレイヤーがホストのIPアドレスに直接接続します。通信経路が遅延の原因なら、直接接続することで早くゲームに入れる場合があります。
-
-同じプライベートネットワークで最大4人。Steamからフレンドを招待できます。
+最大4人の非公開P2Pロビーを作り、Steamでフレンドを招待できます。全員が同じバージョンのMODを使用してください。部屋に入る際、誰がまだロード中か全員に表示されます。
 
 [h2]한국어[/h2]
 
-호스트는 이미 게임에 들어갔는데, 나는 아직 로딩 화면에 머물러 있던 적 있나요? 그사이에 몬스터가 공격을 시작해서, 겨우 캐릭터를 조작할 수 있게 됐을 때는 이미 체력이 크게 깎여 있기도 합니다.
-
-Direct Co-op은 플레이어를 호스트의 IP 주소에 직접 연결합니다. 네트워크 경로가 지연의 원인이라면 직접 연결로 게임에 더 빨리 들어갈 수 있습니다.
-
-같은 사설 네트워크에서 최대 4명까지 함께할 수 있습니다. 친구는 Steam으로 초대하세요.
+최대 4명의 비공개 P2P 로비를 만들고 Steam에서 친구를 초대하세요. 모두 같은 버전의 모드를 사용해야 합니다. 방에 들어갈 때 누가 아직 로딩 중인지 모두에게 표시됩니다.
 
 [h2]Polski[/h2]
 
-Zdarzyło ci się, że host był już w świecie gry, a ty wciąż widziałeś ekran ładowania? Potwory w tym czasie zaczynają atakować, a gdy wreszcie przejmujesz kontrolę, twoja postać straciła już sporą część zdrowia.
-
-Direct Co-op łączy graczy bezpośrednio z adresem IP hosta. Jeśli opóźnienie wynika z trasy sieciowej, bezpośrednie połączenie może pomóc ci szybciej wejść do gry.
-
-Prywatne lobby dla maksymalnie czterech graczy w tej samej sieci prywatnej. Zaproszenia przez Steam.
+Utwórz prywatne lobby P2P dla maksymalnie czterech graczy i zaproś znajomych przez Steam. Wszyscy potrzebują tej samej wersji moda. Przy wejściu do pomieszczenia każdy widzi, kto jeszcze się ładuje.
 
 [h2]Português (Brasil)[/h2]
 
-Já aconteceu de o anfitrião entrar no mundo enquanto você ainda estava na tela de carregamento? Os monstros podem começar a atacar nesse intervalo e, quando você finalmente consegue controlar seu personagem, ele já perdeu boa parte da vida.
-
-O Direct Co-op conecta os jogadores diretamente ao endereço IP do anfitrião. Se o atraso for causado pela rota de rede, uma conexão direta pode ajudar você a entrar mais rápido na partida.
-
-Salas privadas para até quatro jogadores na mesma rede privada. Convites pelo Steam.
+Crie uma sala P2P privada para até quatro jogadores e convide amigos pela Steam. Todos precisam usar a mesma versão do mod. Ao entrar em cada sala, o grupo pode ver quem ainda está carregando.
 
 [h2]Türkçe[/h2]
 
-Oturumu kuran oyuncu çoktan oyun dünyasına girmişken sen hâlâ yükleme ekranında kaldın mı? Bu sırada canavarlar saldırmaya başlıyor. Sonunda karakterini kontrol edebildiğinde canının büyük bir kısmı çoktan gitmiş olabiliyor.
-
-Direct Co-op, oyuncuları oturumu kuran kişinin IP adresine doğrudan bağlar. Gecikmenin kaynağı ağ rotasıysa doğrudan bağlantı oyuna daha çabuk girmeni sağlayabilir.
-
-Aynı özel ağda dört kişiye kadar özel lobi. Steam üzerinden davet gönderin.
+En fazla dört oyuncu için özel bir P2P lobisi oluşturup arkadaşlarını Steam üzerinden davet et. Herkes modun aynı sürümünü kullanmalı. Odaya girerken kimlerin hâlâ yükleme ekranında olduğunu herkes görebilir.
 
 [h2]简体中文[/h2]
 
-你遇到过这种情况吗？房主已经进入游戏，你却还卡在加载界面。怪物趁这段时间发起攻击，等你终于能操控角色时，生命值已经掉了一大截。
-
-Direct Co-op 让玩家通过 IP 地址直接连接到房主。如果延迟出在网络路由上，直连有助于更快进入游戏。
-
-在同一个专用网络内可创建最多 4 人的私人大厅，通过 Steam 邀请好友。
+创建最多 4 人的私人 P2P 大厅，通过 Steam 邀请好友。所有玩家都需要安装相同版本的模组。进入房间时，大家都能看到谁还在加载。
 
 [h2]繁體中文[/h2]
 
-你有沒有遇過房主早已進入遊戲，你卻還停在載入畫面的情況？怪物這時就開始攻擊，等你終於能操控角色時，生命值已經掉了一大截。
-
-Direct Co-op 讓玩家透過 IP 位址直接連線到房主。如果延遲來自網路路由，直連有助於更快進入遊戲。
-
-在同一個私人網路內可建立最多 4 人的私人房間，透過 Steam 邀請好友。
+建立最多 4 人的私人 P2P 大廳，透過 Steam 邀請好友。所有玩家都需要安裝相同版本的模組。進入房間時，大家都能看到誰還在載入。
 
 [h2]Демонстрация / Gameplay[/h2]
 
-В лобби нажмите кнопку приглашения друга и выберите его в оверлее Steam.
-
-In the lobby, click the invite button and select your friend in the Steam overlay.
+Создайте лобби и нажмите «Пригласить». / Create a lobby and select Invite.

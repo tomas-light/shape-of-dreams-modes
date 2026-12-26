@@ -13,8 +13,26 @@ namespace DirectCoop
     [HarmonyPatch]
     internal static class SteamSessionPatches
     {
-        private const string MemberEndpointKey = "sodDirectEndpoint";
+        private const string SaveKey = "com.tomas-light.directcoop";
 
+        [HarmonyPostfix, HarmonyPatch(typeof(DewPersistence), nameof(DewPersistence.SerializeGameData))]
+        private static void MarkSavedSession(DewPersistence.GameData __result)
+        {
+            if (SteamSessionSettings.Current is { IsHost: true } && __result.isMultiplayer)
+                __result.managerPersistentData[SaveKey] = new Dictionary<string, string> { ["transport"] = "SteamSockets" };
+        }
+
+        [HarmonyPrefix, HarmonyPatch(typeof(TransitionManager), nameof(TransitionManager.PlayGame))]
+        private static bool ContinueSavedSession(DewNetworkStartSettings settings)
+        {
+            if (settings is SteamSessionSettings || settings.networkMode != DewNetworkMode.MultiplayerHost ||
+                settings.continueData?.managerPersistentData == null ||
+                !settings.continueData.managerPersistentData.TryGetValue(SaveKey, out var data) || data == null ||
+                !data.TryGetValue("transport", out string transport) || transport != "SteamSockets") return true;
+
+            DirectCoopMod.StartSession(SteamSessionSettings.FromHostOptions(settings));
+            return false;
+        }
         [HarmonyPatch(typeof(EOSManager), nameof(EOSManager.EnsureCleanEOSForJoin))]
         [HarmonyPrefix]
         private static bool SkipEosForSteamLobby(ref UniTask __result)
@@ -44,14 +62,12 @@ namespace DirectCoop
                 lobbyManager.SwitchService(steam);
             }
 
-            if (settings.Endpoint != null)
-            {
-                UseDirectTransport(__instance);
-                if (settings.IsHost)
-                    __instance.maxConnections = settings.maxPlayers;
-            }
-            else if (__instance.TryGetComponent<FizzySteamworks>(out var fizzy))
-                SetTransport(__instance, fizzy);
+            var fizzy = __instance.GetComponent<FizzySteamworks>();
+            fizzy.UseNextGenSteamNetworking = true;
+            __instance.transport = fizzy;
+            Transport.active = fizzy;
+            __instance.maxConnections = settings.maxPlayers;
+            CoopTrace.Event("transport-selected", "FizzySteamworks/SteamSockets");
         }
 
         [HarmonyPatch(typeof(DewNetworkManager), nameof(DewNetworkManager.OnDestroy))]
@@ -85,7 +101,7 @@ namespace DirectCoop
             // A pending Steam call can resume startup. Unpatch only after the game tears down
             // the session so cancellation and authentication still cover that continuation.
             SceneManager.sceneLoaded += RestoreOnTitle;
-            if (settings.Endpoint != null || !NetworkClient.isConnected)
+            if (!settings.Cancelled)
             {
                 settings.Cancelled = true;
                 if (NetworkServer.active || NetworkClient.active)
@@ -121,7 +137,7 @@ namespace DirectCoop
         [HarmonyPrefix]
         private static bool RouteSteamLobbyInvite(string address)
         {
-            if (!DirectCoopMod.TryParseSteamLobby(address, out var lobby))
+            if (DirectCoopMod.PassingStockInvite || !DirectCoopMod.TryParseSteamLobby(address, out var lobby))
                 return true;
 
             DirectCoopMod.JoinSteamLobby(lobby);
@@ -143,104 +159,111 @@ namespace DirectCoop
 
         private static SteamAPICall_t CreateLobby(ELobbyType type, int maxMembers) =>
             SteamMatchmaking.CreateLobby(
-                SteamSessionSettings.Current is { IsHost: true, Endpoint: not null }
+                SteamSessionSettings.Current is { IsHost: true }
                     ? ELobbyType.k_ELobbyTypePrivate
                     : type,
                 maxMembers);
 
-        [HarmonyPatch(typeof(DewNetworkManager), nameof(DewNetworkManager.OnStartHost))]
-        [HarmonyPostfix]
-        private static void LogLobbyCapacity()
+        [HarmonyPatch(typeof(LobbyServiceProvider), nameof(LobbyServiceProvider.SetBasicAttributes))]
+        [HarmonyPrefix]
+        private static void MarkLobby(LobbyServiceProvider __instance)
         {
-            if (SteamSessionSettings.Current is not { IsHost: true, Endpoint: not null } ||
-                ManagerBase<LobbyManager>.instance.service.currentLobby is not LobbyInstanceSteam lobby)
+            if (SteamSessionSettings.Current is not { IsHost: true } ||
+                __instance.currentLobby is not LobbyInstanceSteam lobby || !lobby.isLobbyLeader)
                 return;
 
-            int capacity = SteamMatchmaking.GetLobbyMemberLimit(lobby.GetCSteamId());
-            Debug.Log($"[Direct Co-op] Private Steam lobby capacity: {capacity}");
+            CSteamID id = lobby.GetCSteamId();
+            if (!SteamMatchmaking.SetLobbyData(id, SteamSessionSettings.Marker, SteamSessionSettings.Protocol))
+                throw new DewException(DewExceptionType.UnknownLobby, "Could not mark the Direct Co-op Steam lobby.");
+            CoopTrace.Event("lobby-created", $"lobby={id} capacity={SteamMatchmaking.GetLobbyMemberLimit(id)}");
         }
 
-        [HarmonyPatch(typeof(LobbyServiceSteam), "BroadcastMessageToLobby")]
-        [HarmonyPrefix]
-        private static void ShareEndpoint(LobbyServiceSteam __instance, ref LobbyMessage message)
+        [HarmonyPatch(typeof(DewNetworkManager), nameof(DewNetworkManager.OnStartHost))]
+        [HarmonyPostfix]
+        private static void RegisterHost()
         {
-            if (message.type == LobbyMessageType.GameServerAddress &&
-                SteamSessionSettings.Current is { IsHost: true, Endpoint: not null } settings &&
-                __instance.currentLobby is LobbyInstanceSteam lobby && lobby.isLobbyLeader)
-            {
-                message.payload = settings.Endpoint.ForLobby();
-                CSteamID lobbyId = lobby.GetCSteamId();
-                if (SteamMatchmaking.GetLobbyMemberData(lobbyId, DewSteam.steamId, MemberEndpointKey) != message.payload)
-                    SteamMatchmaking.SetLobbyMemberData(lobbyId, MemberEndpointKey, message.payload);
-            }
+            if (SteamSessionSettings.Current is { IsHost: true })
+                RoomSync.RegisterHost();
+        }
+
+        [HarmonyPatch(typeof(DewNetworkManager), nameof(DewNetworkManager.OnStartClient))]
+        [HarmonyPostfix]
+        private static void RegisterClient()
+        {
+            if (SteamSessionSettings.Current != null) RoomSync.RegisterClient();
         }
 
         [HarmonyPatch(typeof(LobbyServiceSteam), nameof(LobbyServiceSteam.JoinGameOfCurrentLobby))]
         [HarmonyPrefix]
-        private static void RestoreEndpointAfterJoining(LobbyServiceSteam __instance) => ReadOwnerEndpoint(__instance);
-
-        [HarmonyPatch(typeof(LobbyServiceSteam), "LobbyDataUpdateCallback")]
-        [HarmonyPostfix]
-        private static void RestoreEndpointAfterMemberUpdate(LobbyServiceSteam __instance, LobbyDataUpdate_t param)
+        private static void ResolveSteamHost(LobbyServiceSteam __instance)
         {
-            if (param.m_bSuccess != 0 && __instance.currentLobby is LobbyInstanceSteam lobby &&
-                lobby.GetCSteamId().m_SteamID == param.m_ulSteamIDLobby)
-                ReadOwnerEndpoint(__instance);
-        }
-
-        private static void ReadOwnerEndpoint(LobbyServiceSteam service)
-        {
-            if (SteamSessionSettings.Current is not { IsHost: false } ||
-                service.currentLobby is not LobbyInstanceSteam lobby)
-                return;
-
-            CSteamID lobbyId = lobby.GetCSteamId();
-            CSteamID owner = SteamMatchmaking.GetLobbyOwner(lobbyId);
-            if (!owner.IsValid() || owner == DewSteam.steamId)
-                return;
-
-            string payload = SteamMatchmaking.GetLobbyMemberData(lobbyId, owner, MemberEndpointKey);
-            if (DirectEndpoint.Parse(payload) != null)
-                lobby.gameServerAddress = payload;
-        }
-
-        [HarmonyPatch(typeof(DewNetworkManager), nameof(DewNetworkManager.SelectClientTransport))]
-        [HarmonyPrefix]
-        private static bool SelectDirectTransport(DewNetworkManager __instance, LobbyInstance lobby)
-        {
-            var settings = SteamSessionSettings.Current;
-            if (settings == null || settings.IsHost || !(lobby is LobbyInstanceSteam))
-                return true;
-
-            string payload = lobby.gameServerAddress;
-            if (payload?.StartsWith(DirectEndpoint.ProtocolFamily, StringComparison.Ordinal) != true)
-                return true;
-
-            settings.Endpoint = DirectEndpoint.Parse(payload);
-            if (settings.Endpoint == null)
+            if (SteamSessionSettings.Current == null || __instance.currentLobby is not LobbyInstanceSteam steam) return;
+            var id = steam.GetCSteamId();
+            if (SteamMatchmaking.GetLobbyData(id, SteamSessionSettings.Marker) != SteamSessionSettings.Protocol)
                 throw new DewException(DewExceptionType.VersionMismatch, "Direct Co-op protocol mismatch");
+            var owner = SteamMatchmaking.GetLobbyOwner(id);
+            if (!owner.IsValid()) throw new DewException(DewExceptionType.UnknownLobby);
+            steam.gameServerAddress = owner.ToString();
+            CoopTrace.Event("join-host", $"lobby={id} host={owner}");
+        }
 
-            settings.HostSteamId = SteamMatchmaking.GetLobbyOwner(((LobbyInstanceSteam)lobby).GetCSteamId());
-            UseDirectTransport(__instance);
-            __instance.networkAddress = settings.Endpoint.Address;
-            Debug.Log("[Direct Co-op] Connecting via direct TCP");
+        // Carry the protocol tag only on the wire. The game stores the original Steam ID.
+        [HarmonyPatch(typeof(DewNetworkAuthenticator), nameof(DewNetworkAuthenticator.OnClientAuthenticate))]
+        [HarmonyTranspiler]
+        private static IEnumerable<CodeInstruction> MarkGuestVersion(IEnumerable<CodeInstruction> instructions)
+        {
+            var send = AccessTools.Method(typeof(NetworkClient), nameof(NetworkClient.Send))
+                .MakeGenericMethod(typeof(DewAuthRequestMessage));
+            return new CodeMatcher(instructions)
+                .MatchStartForward(new CodeMatch(i => i.Calls(send)))
+                .ThrowIfInvalid("Guest authentication send not found")
+                .SetOperandAndAdvance(AccessTools.Method(typeof(SteamSessionPatches), nameof(SendAuth)))
+                .InstructionEnumeration();
+        }
+
+        private static void SendAuth(DewAuthRequestMessage message, int channel)
+        {
+            if (SteamSessionSettings.Current != null) message.userId = SteamSessionSettings.Protocol + "/" + message.userId;
+            NetworkClient.Send(message, channel);
+        }
+
+        [HarmonyPatch(typeof(DewNetworkAuthenticator), nameof(DewNetworkAuthenticator.OnAuthRequestMessage))]
+        [HarmonyPrefix]
+        private static bool CheckGuest(NetworkConnectionToClient conn, ref DewAuthRequestMessage msg)
+        {
+            if (SteamSessionSettings.Current == null) return true;
+            string id = conn == NetworkServer.localConnection ? DewSteam.steamId.ToString() : conn.address;
+            bool compatible = msg.userId == SteamSessionSettings.Protocol + "/" + id;
+            if (compatible && !IsCurrentMember(id))
+            {
+                CoopTrace.Event("guest-rejected", $"peer={conn.connectionId} reason=outside-current-lobby");
+                conn.Disconnect();
+                return false;
+            }
+            msg.userId = compatible ? id : "";
+            CoopTrace.Event("guest-protocol", $"peer={conn.connectionId} steam={id} accepted={compatible}");
+            return true;
+        }
+
+        private static bool IsCurrentMember(string steamId)
+        {
+            if (!ulong.TryParse(steamId, out var peer) ||
+                ManagerBase<LobbyManager>.softInstance?.service?.currentLobby is not LobbyInstanceSteam lobby)
+                return false;
+            var id = lobby.GetCSteamId();
+            int count = SteamMatchmaking.GetNumLobbyMembers(id);
+            for (int i = 0; i < count; i++)
+                if (SteamMatchmaking.GetLobbyMemberByIndex(id, i).m_SteamID == peer) return true;
             return false;
         }
 
-        private static void UseDirectTransport(DewNetworkManager manager)
+        [HarmonyPrefix, HarmonyPatch(typeof(DewNetworkAuthenticator), "ValidateAuth")]
+        private static bool RejectIncompatible(DewAuthRequestMessage msg, ref DewExceptionType error, ref bool __result)
         {
-            if (!manager.TryGetComponent<TelepathyTransport>(out var direct))
-                direct = manager.gameObject.AddComponent<TelepathyTransport>();
-
-            direct.Port = DirectEndpoint.Port;
-            SetTransport(manager, direct);
+            if (SteamSessionSettings.Current == null || !string.IsNullOrEmpty(msg.userId)) return true;
+            error = DewExceptionType.VersionMismatch;
+            __result = false;
+            return false;
         }
-
-        private static void SetTransport(DewNetworkManager manager, Transport transport)
-        {
-            manager.transport = transport;
-            Transport.active = transport;
-        }
-
     }
 }

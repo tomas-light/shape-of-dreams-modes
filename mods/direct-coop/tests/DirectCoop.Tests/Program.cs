@@ -1,46 +1,87 @@
 using System;
 using DirectCoop;
 
-const string Profile = "profile-id";
-var keyBytes = new byte[32];
-string key = Convert.ToBase64String(keyBytes);
-keyBytes[0] = 1;
-string otherKey = Convert.ToBase64String(keyBytes);
+var gate = new RoomGate(7, "Room", true, 10);
+Require(RoomGate.IsWaitingForPlayer(LoadStage.Loading) && RoomGate.IsWaitingForPlayer(LoadStage.Revealing), "Slow clients can be removed");
+Require(!RoomGate.IsWaitingForPlayer(LoadStage.SceneReady) && !RoomGate.IsWaitingForPlayer(LoadStage.Ready), "Do not remove guests waiting for the host or another player");
+for (int i = 0; i < 4; i++) gate.Add(i, $"P{i}");
+for (int i = 0; i < 3; i++) Reveal(gate, i);
+Require(!gate.Complete, "Three of four cannot release the room");
+Require(!gate.Advance(3, 7, LoadStage.Ready, 55), "Timeout cannot bypass the reveal");
+Require(gate.Members[3].Since == 10, "Elapsed time starts at transition");
+Require(!gate.Advance(3, 6, LoadStage.SceneReady, 56), "Ignore stale scene acknowledgements");
+Require(!gate.Advance(9, 7, LoadStage.SceneReady, 56), "Ignore nonparticipants");
+Reveal(gate, 3);
+Require(gate.Complete, "Release only when all four are ready");
+Require(!gate.Advance(2, 7, LoadStage.Ready, 60), "Ignore duplicate ready");
 
-foreach (string address in new[] { "10.1.2.3", "172.16.0.1", "172.31.0.1", "192.168.1.2", "100.64.0.1", "100.127.0.1" })
-    Require(DirectEndpoint.Parse(Payload(address, key))?.Address == address, $"Expected to accept {address}");
+var next = new RoomGate(8, "Room", true, 70);
+next.Add(0, "host");
+next.Add(3, "guest");
+Require(!next.Advance(3, 7, LoadStage.Ready, 71), "Same scene name in another generation");
+Reveal(next, 0);
+Require(!next.Complete, "Hold even after arbitrary elapsed time");
+next.Members.Remove(3);
+Require(next.Complete, "Disconnected guest no longer blocks host");
 
-foreach (string address in new[] { "8.8.8.8", "172.15.0.1", "172.32.0.1", "100.63.0.1", "100.128.0.1",
-    "127.0.0.1", "192.168.1", "::1", "host.local", "192.168.1.2:47770", "192.168.001.2" })
-    Require(DirectEndpoint.Parse(Payload(address, key)) == null, $"Expected to reject {address}");
+var bootstrap = new RoomGate(9, "PlayGame", false, 0);
+bootstrap.Add(0, "host");
+Require(!bootstrap.Advance(0, 9, LoadStage.Ready, 10), "Bootstrap needs Mirror readiness");
+Require(bootstrap.Advance(0, 9, LoadStage.SceneReady, 10), "Bootstrap scene loaded");
+Require(bootstrap.Advance(0, 9, LoadStage.Ready, 10), "Bootstrap can release before heroes spawn");
+Require(bootstrap.Complete, "Bootstrap release");
+Console.WriteLine("PASS: four players, slow guest, duplicate/stale ACK, disconnect, bootstrap.");
 
-Require(DirectEndpoint.Parse("76561198000000000") == null, "Preserve regular Steam server addresses");
-Require(DirectEndpoint.Parse(Payload("100.64.0.1", "short")) == null, "Reject a short key");
-Require(DirectEndpoint.Parse(Payload("100.64.0.1", new string('-', 44))) == null, "Reject a malformed key");
-
-var endpoint = DirectEndpoint.Parse(Payload("100.64.0.1", key));
-var other = DirectEndpoint.Parse(Payload("100.64.0.1", otherKey));
-byte[] ticket = { 12, 34, 56, 78 };
-Require(endpoint.ForLobby() == Payload("100.64.0.1", key), "Round-trip the endpoint");
-Require(endpoint.TryReadCredentials(endpoint.ProtectProfile(Profile, ticket, 3), out string profile, out byte[] decoded) &&
-    profile == Profile && decoded.AsSpan().SequenceEqual(ticket.AsSpan(0, 3)),
-    "Recover the game profile ID and exact Steam ticket");
-Require(!endpoint.TryReadCredentials(Profile, out _, out _), "Reject a stock authentication message");
-Require(!endpoint.TryReadCredentials(other.ProtectProfile(Profile, ticket, ticket.Length), out _, out _),
-    "Reject another lobby’s key");
-Require(!endpoint.TryReadCredentials(endpoint.ProtectProfile("", ticket, ticket.Length), out _, out _), "Reject an empty profile");
-Require(!endpoint.TryReadCredentials(endpoint.ProtectProfile(Profile, ticket, 0), out _, out _), "Reject an empty ticket");
-Require(!endpoint.TryReadCredentials(key + "|" + Profile + "|invalid-base64", out _, out _), "Reject a malformed ticket");
-byte[] oversized = new byte[DirectEndpoint.MaxTicketBytes + 1];
-Require(!endpoint.TryReadCredentials(endpoint.ProtectProfile(Profile, oversized, oversized.Length), out _, out _),
-    "Reject an oversized ticket");
-Require(DirectEndpoint.Parse("sod-direct-v1|100.64.0.1|" + key) == null, "Reject the previous protocol version");
-Console.WriteLine("Direct lobby endpoint and credentials passed.");
-
-static string Payload(string address, string key) => DirectEndpoint.Prefix + address + "|" + key;
-
-static void Require(bool condition, string message)
+var limbo = new RoomGate(10, "Limbo", true, 0);
+for (int id = 0; id < 2; id++)
 {
-    if (!condition)
-        throw new InvalidOperationException(message);
+    limbo.Add(id, "player");
+    Require(limbo.Advance(id, 10, LoadStage.SceneReady, 1), "Scene ready under loading screen");
+    Require(limbo.Advance(id, 10, LoadStage.Decorating, 2), "Start Limbo decorations");
+    Require(!limbo.Advance(id, 10, LoadStage.Revealing, 3), "Do not reveal undecorated terrain");
+    Require(!limbo.Advance(id, 9, LoadStage.Decorated, 3), "Ignore previous room's decorations");
+    Require(limbo.Advance(id, 10, LoadStage.Decorated, 4), "Decorations finished locally");
+    Require(!limbo.Advance(id, 10, LoadStage.Ready, 4), "Decorations alone do not release combat");
+}
+Require(RoomGate.IsWaitingForPlayer(LoadStage.Decorating) && !RoomGate.IsWaitingForPlayer(LoadStage.Decorated), "Identify which player is still decorating");
+for (int id = 0; id < 2; id++)
+{
+    Require(limbo.Advance(id, 10, LoadStage.Revealing, 5), "Reveal after decoration");
+    Require(limbo.Advance(id, 10, LoadStage.Ready, 6), "Confirm visible room");
+}
+Require(limbo.Complete, "Release decorated room after both players can play");
+
+var buffers = new ReceiveBuffers(4);
+var firstPoll = buffers.ForPoll(10, 256);
+firstPoll[0] = (IntPtr)123;
+for (int i = 1; i <= 5; i++)
+    buffers.ForPoll(10, 256)[0] = (IntPtr)i;
+Require(firstPoll[0] == (IntPtr)123, "A second poll must not overwrite an in-flight receive");
+Require(ReferenceEquals(firstPoll, buffers.ForPoll(11, 256)), "Reuse the arrays on the next frame");
+Require(buffers.ForPoll(11, 12).Length == 12, "Steam requires the exact requested length");
+MeasurePollAllocations(buffers, 12, 2);
+Require(MeasurePollAllocations(buffers, 14, 10000) == 0, "No receive buffer allocations after warm-up");
+Console.WriteLine("PASS: 40,000 receive polls with zero managed bytes allocated for their buffers.");
+
+[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining |
+    System.Runtime.CompilerServices.MethodImplOptions.AggressiveOptimization)]
+static long MeasurePollAllocations(ReceiveBuffers buffers, int firstFrame, int frameCount)
+{
+    long before = GC.GetAllocatedBytesForCurrentThread();
+    for (int frame = firstFrame; frame < firstFrame + frameCount; frame++)
+        for (int peer = 0; peer < 4; peer++) buffers.ForPoll(frame, 256);
+    return GC.GetAllocatedBytesForCurrentThread() - before;
+}
+
+static void Reveal(RoomGate gate, int id)
+{
+    Require(gate.Advance(id, gate.Generation, LoadStage.SceneReady, 100), "Scene ready");
+    Require(!gate.Advance(id, gate.Generation, LoadStage.Ready, 101), "No visibility before reveal");
+    Require(gate.Advance(id, gate.Generation, LoadStage.Revealing, 102), "Reveal requested");
+    Require(gate.Advance(id, gate.Generation, LoadStage.Ready, 104), "Visibility confirmed");
+}
+
+static void Require(bool value, string message)
+{
+    if (!value) throw new InvalidOperationException(message);
 }

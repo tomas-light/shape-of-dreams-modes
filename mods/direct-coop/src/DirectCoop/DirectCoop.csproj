@@ -15,7 +15,7 @@
   </Target>
 
   <ItemGroup>
-    <GameAssembly Include="mscorlib;netstandard;System;System.Core;0Harmony;Dew.Core;Dew.UI;Mirror;Mirror.Transports;FizzySteamworks;Telepathy;UniTask;com.rlabrecque.steamworks.net;Unity.TextMeshPro;UnityEngine.CoreModule;UnityEngine.TextRenderingModule;UnityEngine.UI;UnityEngine.UIModule" />
+    <GameAssembly Include="mscorlib;netstandard;System;System.Core;0Harmony;Dew.Core;Dew.UI;Mirror;FizzySteamworks;UniTask;com.rlabrecque.steamworks.net;Unity.TextMeshPro;UnityEngine.CoreModule;UnityEngine.TextRenderingModule;UnityEngine.UI;UnityEngine.UIModule;UnityEngine.IMGUIModule;UnityEngine.InputLegacyModule" />
     <Reference Include="@(GameAssembly -> '$(GameManagedDir)\%(Identity).dll')" Private="false" />
   </ItemGroup>
 </Project>

@@ -34,7 +34,7 @@ Install the .NET 10 SDK and the Steam edition of Shape of Dreams. Run the comman
 .\mods\direct-coop\scripts\Pack-Mod.cmd
 ```
 
-Результат / Output in `artifacts/` — `DirectCoop`. [Настройка сети / Network setup](direct-coop/README.md)
+Результат / Output in `artifacts/` — `DirectCoop`. [Совместный тест / Multiplayer test](direct-coop/README.md)
 
 ## Путь к игре и установка / Game path and installation
 
