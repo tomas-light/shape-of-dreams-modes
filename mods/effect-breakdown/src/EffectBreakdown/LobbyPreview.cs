@@ -99,7 +99,7 @@ namespace EffectBreakdown
             }
         }
 
-        internal static List<EffectModifier> Modifiers(EffectKind kind)
+        internal static List<EffectModifier> Modifiers(EffectKind kind, bool receivedOnly)
         {
             var modifiers = new List<EffectModifier>();
             var player = DewPlayer.local;
@@ -117,7 +117,7 @@ namespace EffectBreakdown
                 foreach (var (star, level, strength) in EquippedStars(player.selectedLoadout))
                 {
                     var multiplier = EffectModifiers.StarMultiplier(star, kind == EffectKind.Heal,
-                        scaling => scaling.GetValue(level, strength), false);
+                        scaling => scaling.GetValue(level, strength), false, receivedOnly);
                     EffectModifiers.AddStar(modifiers, star, multiplier);
                 }
             }

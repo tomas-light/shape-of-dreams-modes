@@ -182,6 +182,7 @@ namespace EffectBreakdown
                     return (EffectKind.CooldownMultiplier, 0);
                 case "Gem" when method.Name == "ApplyCooldownReduction":
                     return (EffectKind.GemCooldownSeconds, 0);
+                case "Se_GenericShield_Stacking" when method.Name == "AddAmount":
                 case "Se_GenericShield_OneShot" when method.Name == "SetAmount" || method.Name == "AddAmount":
                     return (EffectKind.Barrier, 0);
                 case "DamageData" when method.Name == ".ctor" && method.Parameters.Count > 1 &&

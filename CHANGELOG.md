@@ -1,5 +1,124 @@
 # Изменения для Steam Workshop / Steam Workshop changelog
 
+## Effect Breakdown 1.0.4
+
+**Русский**
+
+- Таблица урона показывает обычные и усиленные удары по разным целям. При удержании Alt коэффициенты появляются под итоговыми числами, а сами числа остаются на месте.
+- Урон, исцеление и щиты округляются до целых. Для времени восстановления и процентов остаётся до одного знака после запятой. Тысячи отделяются пробелом.
+- В расчётах учтено больше сочетаний эссенций, в том числе усиление исцеления от «Проводника». Подсказка поясняет, когда бонус уже учтён в уроне и не применяется к исцелению повторно.
+- В меню Tab можно навести курсор на отдельную эссенцию, даже если в ячейке нет воспоминания. Описания эссенций больше не дублируются в подсказках экипированных воспоминаний.
+- При переносе эссенции подсказки скрываются. Исправлено мерцание текста под областью прокрутки.
+- Со «Сделкой с судьбой» у подходящих предметов появляется пометка «Можно заменить». Для предметов на земле подсказка у клавиши G показывает «Заменить» или «Разобрать».
+
+**English**
+
+- Compare normal and empowered hits against different targets in the damage table. Hold Alt to see scaling percentages beneath the totals without moving the numbers.
+- Damage, healing and shields round to whole numbers. Cooldowns and percentages show up to one decimal place. Spaces separate thousands.
+- Calculations cover more Essence combinations, including healing bonuses from Guidance. A note explains when a damage bonus already contributes to healing and won’t apply twice.
+- Hover over individual Essences in the Tab overview, even in slots without a Memory. Equipped Memory tooltips no longer repeat Essence descriptions.
+- Tooltips stay hidden while dragging an Essence. Fixed text flickering below the scroll area.
+- With the relevant constellation, eligible items show “Can be replaced”. For items on the ground, the G prompt shows whether you’ll replace or dismantle them.
+
+**Deutsch**
+
+- Die Schadenstabelle vergleicht normale und verstärkte Treffer gegen verschiedene Ziele. Halte Alt gedrückt, um die Skalierung unter den Schadenswerten einzublenden. Die Zahlen bleiben an ihrem Platz.
+- Schaden, Heilung und Schilde werden auf ganze Zahlen gerundet. Abklingzeiten und Prozentwerte haben höchstens eine Nachkommastelle. Leerzeichen trennen Tausender.
+- Die Berechnung berücksichtigt mehr Kombinationen von Essenzen und deren Heilboni. Ein Hinweis erklärt, wann ein Schadensbonus bereits in der Heilung steckt und kein zweites Mal zählt.
+- In der Tab-Übersicht kannst du jede Essenz einzeln ansehen, auch ohne Erinnerung im Platz. Die Tooltips ausgerüsteter Erinnerungen wiederholen die Beschreibungen der Essenzen nicht mehr.
+- Beim Ziehen einer Essenz werden Tooltips ausgeblendet. Text unter dem Scrollbereich flackert nicht mehr.
+- Mit dem passenden Sternbild erhalten geeignete Gegenstände den Hinweis „Kann ersetzt werden“. Bei Gegenständen am Boden zeigt die Taste G an, ob du sie ersetzt oder zerlegst.
+
+**Español (Latinoamérica)**
+
+- La tabla de daño compara golpes normales y potenciados contra distintos objetivos. Mantén presionada Alt para ver los porcentajes debajo de los totales sin que las cifras cambien de lugar.
+- El daño, la curación y los escudos se redondean a números enteros. Los tiempos de reutilización y los porcentajes muestran hasta un decimal. Los miles se separan con espacios.
+- El cálculo incluye más combinaciones de esencias y sus bonificaciones de curación. Una nota explica cuándo la curación ya incluye el aumento de daño y por qué no se aplica dos veces.
+- En la vista de Tab, pasa el cursor sobre cada esencia, incluso si la ranura no tiene un recuerdo. Los recuerdos equipados ya no repiten las descripciones de las esencias.
+- Las descripciones se ocultan al arrastrar una esencia. Se corrigió el parpadeo del texto debajo del área de desplazamiento.
+- Con la constelación correspondiente, los objetos aptos indican “Se puede reemplazar”. En el suelo, la indicación de G muestra si vas a reemplazar o desmantelar el objeto.
+
+**Français**
+
+- Le tableau des dégâts compare les coups normaux et renforcés selon la cible. Maintenez Alt pour afficher les coefficients sous les totaux sans déplacer les chiffres.
+- Les dégâts, les soins et les boucliers sont arrondis à l’entier. Les temps de recharge et les pourcentages affichent au plus une décimale. Les milliers sont séparés par des espaces.
+- Le calcul prend en compte davantage de combinaisons d’essences et de bonus de soins. Une note précise quand un bonus de dégâts est déjà inclus dans les soins et ne s’applique pas deux fois.
+- Dans la vue Tab, survolez chaque essence, même si l’emplacement n’a pas de souvenir. Les infobulles des souvenirs équipés ne répètent plus les descriptions des essences.
+- Les infobulles se masquent quand vous déplacez une essence. Le texte ne scintille plus sous la zone de défilement.
+- Avec la constellation correspondante, les objets admissibles portent la mention « Peut être remplacé ». Pour un objet au sol, la touche G indique si vous allez le remplacer ou le démanteler.
+
+**Italiano**
+
+- La tabella dei danni confronta colpi normali e potenziati contro diversi bersagli. Tieni premuto Alt per vedere i coefficienti sotto i totali senza spostare i numeri.
+- Danni, cure e scudi vengono arrotondati all’intero. Tempi di ricarica e percentuali mostrano al massimo un decimale. Le migliaia sono separate da spazi.
+- Il calcolo include più combinazioni di essenze e bonus alle cure. Una nota spiega quando un bonus ai danni è già incluso nella cura e non si applica una seconda volta.
+- Nel riepilogo di Tab puoi passare il cursore su ogni essenza anche se lo slot non contiene un ricordo. Le descrizioni dei ricordi equipaggiati non ripetono più quelle delle essenze.
+- Le descrizioni si nascondono mentre trascini un’essenza. Risolto lo sfarfallio del testo sotto l’area di scorrimento.
+- Con la costellazione corrispondente, gli oggetti idonei mostrano «Si può sostituire». Per gli oggetti a terra, il comando G indica se li sostituirai o li smonterai.
+
+**日本語**
+
+- ダメージ表で対象ごとに通常時と強化時のダメージを比較できます。Altを押している間、合計値の位置を変えずにその下に倍率を表示します。
+- ダメージ、回復量、シールドは整数に丸め、クールダウンと割合は小数第1位まで表示します。数値は3桁ごとにスペースで区切ります。
+- 回復ボーナスなど、計算に反映されるエッセンスの組み合わせが増えました。ダメージ増加が回復量に反映済みで、二重に適用されない場合は説明を表示します。
+- Tabの一覧では記憶がないスロットでもエッセンスごとに説明を確認できます。装備中の記憶の説明にはエッセンスの説明を重複して表示しなくなりました。
+- エッセンスをドラッグ中は説明を非表示にします。スクロール範囲の下で文字がちらつく不具合を修正しました。
+- 対応する星座がある場合、対象アイテムに「交換可能」と表示します。地面のアイテムではGキーの表示で交換か分解かを確認できます。
+
+**한국어**
+
+- 피해량 표에서 대상별로 일반 적중과 강화 적중의 피해를 비교할 수 있습니다. Alt를 누르면 합계 위치는 그대로 유지되고 각 수치 아래에 계수가 표시됩니다.
+- 피해량, 회복량, 보호막은 정수로 반올림합니다. 재사용 대기시간과 백분율은 소수점 첫째 자리까지 표시하며 천 단위는 공백으로 구분합니다.
+- 회복 보너스를 비롯해 더 많은 정수 조합을 계산에 반영했습니다. 피해 증가 효과가 이미 회복량에 반영되어 중복 적용되지 않는 경우 안내 문구가 표시됩니다.
+- Tab 화면에서 기억이 없는 슬롯도 정수에 마우스를 올려 개별 설명을 볼 수 있습니다. 장착한 기억의 설명에는 정수 설명이 중복 표시되지 않습니다.
+- 정수를 끄는 동안 툴팁이 숨겨집니다. 스크롤 영역 아래에서 글자가 깜박이던 문제를 수정했습니다.
+- 해당 별자리가 있으면 대상 아이템에 ‘교체 가능’이 표시됩니다. 바닥에 있는 아이템은 G 키 안내에서 교체 또는 분해 여부를 확인할 수 있습니다.
+
+**Polski**
+
+- Tabela obrażeń pozwala porównać zwykłe i wzmocnione trafienia w różne cele. Przytrzymaj Alt, aby zobaczyć współczynniki pod wynikami bez przesuwania liczb.
+- Obrażenia, leczenie i tarcze są zaokrąglane do liczb całkowitych. Czasy odnowienia i procenty mają najwyżej jedno miejsce po przecinku. Tysiące oddziela spacja.
+- Obliczenia uwzględniają więcej kombinacji esencji, w tym premie do leczenia. Podpowiedź wyjaśnia, kiedy premia do obrażeń jest już uwzględniona w leczeniu i nie działa drugi raz.
+- Na ekranie Tab możesz najechać na każdą esencję, nawet w slocie bez wspomnienia. Opisy założonych wspomnień nie powtarzają opisów esencji.
+- Podpowiedzi znikają podczas przeciągania esencji. Poprawiono migotanie tekstu pod obszarem przewijania.
+- Przy odpowiedniej konstelacji dostępne przedmioty mają oznaczenie „Można zamienić”. Dla przedmiotów na ziemi podpowiedź przy G wskazuje zamianę lub rozłożenie.
+
+**Português (Brasil)**
+
+- A tabela de dano compara acertos normais e aprimorados contra alvos diferentes. Segure Alt para ver os coeficientes abaixo dos totais sem mudar os números de lugar.
+- Dano, cura e escudos são arredondados para números inteiros. Tempos de recarga e porcentagens têm até uma casa decimal. Espaços separam os milhares.
+- O cálculo inclui mais combinações de essências e bônus de cura. Uma nota explica quando o bônus de dano já está incluído na cura e não se aplica duas vezes.
+- Na tela de Tab, passe o cursor sobre cada essência, mesmo em espaços sem memória. As descrições de memórias equipadas não repetem mais as das essências.
+- As dicas ficam ocultas ao arrastar uma essência. Corrigimos a cintilação do texto abaixo da área de rolagem.
+- Com a constelação correspondente, os itens compatíveis mostram “Pode ser substituído”. Para itens no chão, a indicação da tecla G mostra se o item será substituído ou desmontado.
+
+**Türkçe**
+
+- Hasar tablosunda farklı hedeflere yapılan normal ve güçlendirilmiş vuruşları karşılaştırabilirsin. Alt tuşunu basılı tuttuğunda katsayılar sonuçların altında görünür, sayılar yer değiştirmez.
+- Hasar, iyileştirme ve kalkan değerleri tam sayıya yuvarlanır. Bekleme süreleri ve yüzdeler en fazla bir ondalık basamakla gösterilir. Binlikler boşlukla ayrılır.
+- Hesaplamalar artık iyileştirme bonusları dahil daha fazla öz birleşimini kapsıyor. Hasar bonusunun iyileştirmeye zaten yansıdığı ve tekrar uygulanmadığı durumlarda bir açıklama gösterilir.
+- Tab ekranında anı olmayan yuvalardaki özlerin bile üzerine gelerek açıklamalarını ayrı ayrı görebilirsin. Kuşanılan anıların açıklamalarında öz açıklamaları tekrarlanmaz.
+- Öz sürüklerken ipuçları gizlenir. Kaydırma alanının altında metnin titreşmesi düzeltildi.
+- İlgili takımyıldızına sahipsen uygun eşyalarda “Değiştirilebilir” yazar. Yerdeki eşyalar için G tuşu ipucu eşyanın değiştirileceğini veya parçalanacağını gösterir.
+
+**简体中文**
+
+- 伤害表可对比普通命中与强化命中对不同目标造成的伤害。按住 Alt 可在各项总值下方查看倍率，数字位置保持不变。
+- 伤害、治疗量和护盾值取整。冷却时间和百分比最多保留一位小数，每三位数字用空格分隔。
+- 计算涵盖更多精华组合，包括治疗加成。若伤害加成已计入治疗量，提示会说明该加成不会重复生效。
+- 在 Tab 界面中，将鼠标悬停在精华上即可单独查看说明，即使槽位中没有记忆也可以。已装备的记忆不再重复显示精华说明。
+- 拖动精华时隐藏提示。修复了滚动区域下方文字闪烁的问题。
+- 拥有相应星座时，可替换的物品会标注“可替换”。地面物品的 G 键提示会显示替换或分解。
+
+**繁體中文**
+
+- 傷害表可比較普通命中與強化命中對不同目標造成的傷害。按住 Alt 可在各項總值下方查看倍率，數字位置保持不變。
+- 傷害、治療量和護盾值取整數。冷卻時間與百分比最多保留一位小數，每三位數字以空格分隔。
+- 計算涵蓋更多精華組合，包括治療加成。若傷害加成已計入治療量，提示會說明該加成不會重複生效。
+- 在 Tab 畫面中，將游標移到精華上即可單獨查看說明，即使欄位中沒有記憶也可以。已裝備的記憶不再重複顯示精華說明。
+- 拖曳精華時隱藏提示。修正了捲動區域下方文字閃爍的問題。
+- 擁有對應星座時，可替換的物品會標示「可替換」。地面物品的 G 鍵提示會顯示替換或分解。
+
 ## Effect Breakdown 1.0.3
 
 **Русский**
@@ -189,6 +308,47 @@
 
 - 提示會顯示星星、難度和清醒夢如何改變治療、護盾、傷害和冷卻時間。可以看到原始數值、最終結果和修正來源。
 - 可在對局中、Déjà Vu 和大廳選擇旅人記憶時查看。支援遊戲的全部 13 種語言。
+
+## Chaos Slots 1.0.3
+
+**Русский**
+В сводке игроков по Tab увеличен отступ над дополнительными ячейками эссенций. Верхний ряд больше не касается рамки карточки игрока.
+
+**English**
+Added space above extra Essence slots in the Tab overview so the top row clears the player card’s border.
+
+**Deutsch**
+In der Tab-Übersicht ist über den zusätzlichen Essenzplätzen mehr Platz. Die obere Reihe berührt den Rahmen der Spielerkarte nicht mehr.
+
+**Español (Latinoamérica)**
+Se agregó espacio sobre las ranuras adicionales de esencia en la vista de Tab para que la fila superior no toque el borde de la tarjeta del jugador.
+
+**Français**
+Dans la vue Tab, un espace supplémentaire au-dessus des emplacements d’essence évite que la rangée du haut touche le cadre de la fiche du joueur.
+
+**Italiano**
+Nel riepilogo di Tab c’è più spazio sopra gli slot essenza aggiuntivi. La fila superiore non tocca più il bordo della scheda del giocatore.
+
+**日本語**
+Tabのプレイヤー一覧で追加エッセンススロットの上に余白を設け、上段がプレイヤーカードの枠に接しないようにしました。
+
+**한국어**
+Tab 화면에서 추가 정수 슬롯 위에 여백을 늘려 맨 윗줄이 플레이어 카드 테두리에 닿지 않도록 했습니다.
+
+**Polski**
+W widoku Tab zwiększono odstęp nad dodatkowymi slotami esencji. Górny rząd nie dotyka już ramki karty gracza.
+
+**Português (Brasil)**
+Na tela de Tab, aumentamos a margem acima dos espaços extras de essência para que a fileira superior não encoste na borda do cartão do jogador.
+
+**Türkçe**
+Tab ekranında ek öz yuvalarının üstündeki boşluk artırıldı. Üst sıra artık oyuncu kartının kenarına değmiyor.
+
+**简体中文**
+增加了 Tab 界面中额外精华槽上方的间距，最上排不再紧贴玩家卡片边框。
+
+**繁體中文**
+增加了 Tab 畫面中額外精華欄位上方的間距，最上排不再緊貼玩家卡片邊框。
 
 ## Chaos Slots 1.0.1
 

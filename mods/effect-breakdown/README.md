@@ -6,6 +6,8 @@ Effect Breakdown добавляет расчёт исцеления, барье�
 
 Мод ищет числовые выражения в коде установленной игры. Он добавляет поправку, когда может связать число с эффектом и рассчитать применимый модификатор. Для урона итог приводится до защиты цели. При активной «Осторожной медузе» мод показывает уменьшенный итог для сокращений в секундах и поясняет, почему процентные сокращения вроде эффекта «Эссенции потока» сохраняют свой размер. Поддержка условных взаимодействий частичная.
 
+Удерживайте Alt, чтобы увидеть коэффициенты под итоговыми значениями. Округление влияет только на отображение. В меню Tab можно навести курсор на отдельную эссенцию даже в пустой ячейке воспоминания. Чтобы в сетевой игре видеть, какие предметы можно заменить со «Сделкой с судьбой», мод нужен и у вас, и у хоста.
+
 Расчёт автоматически отображается на языке игры. Поддерживаются все 13 языков.
 
 ## English
@@ -13,6 +15,8 @@ Effect Breakdown добавляет расчёт исцеления, барье�
 Effect Breakdown adds healing, barrier, damage, and cooldown estimates to Memory and Essence tooltips. During a run, it reads the hero's active effects. In Déjà Vu and when choosing Traveler Memories in the lobby, it uses the selected stars, difficulty, and Lucid Dreams. When a skill can pick an ally, the result depends on that ally's effects.
 
 The mod discovers numeric expressions from the installed game's code. It shows a breakdown when it can trace the number to an effect and calculate an applicable modifier. Damage estimates are shown before target defenses. With Prudent Jellyfish active, flat cooldown reductions show their reduced value and percentage-based effects such as Essence of Flow explain why their value stays the same. Coverage of conditional interactions is partial.
+
+Hold Alt to see scaling percentages below the totals. Rounding only affects displayed values. In the Tab overview, hover over an Essence to inspect it even when its Memory slot is empty. In co-op, both you and the host need the mod to see which items the constellation can reroll.
 
 The breakdown automatically uses the game’s language. All 13 languages are supported.
 
@@ -88,7 +92,7 @@ Oyun sırasında karakterin etkin etkileri kullanılır. Lobide seçilen yıldı
 
 ![Запись экрана выбора путешественника и «Дежавю» / Recording of Traveler selection and Déjà Vu](images/lobby-tooltips.gif)
 
-**«Рассечение» / Laceration.** В лобби видны перезарядка 7,5 → 5,25 с и отдельные строки для обеих форм. / The lobby tooltip shows a cooldown of 7.5 → 5.25 s and separate rows for both forms.
+**«Рассечение» / Laceration.** В лобби видны перезарядка и отдельные строки для обеих форм. / The lobby tooltip shows the cooldown and separate rows for both forms.
 
 ![Подсказка «Рассечения» в лобби / Laceration tooltip in the lobby](images/laceration-lobby.png)
 
