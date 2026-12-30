@@ -27,10 +27,10 @@ function Pack-Mod([string] $ProjectName, [string] $PackageName, [string] $AboutP
     Copy-Item -LiteralPath (Join-Path $metadata 'metadata.json') -Destination $about
     $version = (Get-Content -LiteralPath (Join-Path $about 'metadata.json') -Raw | ConvertFrom-Json).modVer
     & (Join-Path $repoRoot 'mods/scripts/Write-ModDescription.ps1') -SourceAbout $metadata -PackageAbout $about -Version $version
-    foreach ($file in @('preview.png', 'icon.png')) {
-        $image = Join-Path $metadata $file
-        if (Test-Path -LiteralPath $image -PathType Leaf) {
-            Copy-Item -LiteralPath $image -Destination $about
+    foreach ($file in @('preview.png', 'icon.png', 'publishedfileid.txt')) {
+        $sourceFile = Join-Path $metadata $file
+        if (Test-Path -LiteralPath $sourceFile -PathType Leaf) {
+            Copy-Item -LiteralPath $sourceFile -Destination $about
         }
     }
     Copy-Item -LiteralPath $assembly -Destination $library

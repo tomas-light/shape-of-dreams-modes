@@ -118,8 +118,8 @@ namespace EffectBreakdown
 
         private static TooltipRow CooldownRow(string label, float baseline, float current, List<string> parts, CultureInfo culture)
         {
-            return new TooltipRow(label, TooltipText.Format(culture, "Seconds", baseline.ToString("0.##", culture)),
-                TooltipText.Format(culture, "Seconds", current.ToString("0.##", culture)), parts, current > baseline + 0.000001f);
+            return new TooltipRow(label, TooltipText.Format(culture, "Seconds", TooltipBreakdown.FormatNumber(baseline, culture)),
+                TooltipText.Format(culture, "Seconds", TooltipBreakdown.FormatNumber(current, culture)), parts, current > baseline + 0.000001f);
         }
     }
 }

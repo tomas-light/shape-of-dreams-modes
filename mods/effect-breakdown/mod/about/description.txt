@@ -56,7 +56,7 @@ Hafıza ve öz açıklamalarında iyileştirme, bariyer, hasar ve bekleme süres
 Подсказки в лобби и «Дежавю». / Tooltips in the lobby and Déjà Vu.
 [img]https://raw.githubusercontent.com/tomas-light/shape-of-dreams-modes/main/mods/effect-breakdown/images/lobby-tooltips.gif[/img]
 
-[b]«Рассечение» / Laceration[/b] — перезарядка 7,5 → 5,25 с и расчёт для обеих форм. / Cooldown 7.5 → 5.25 s and separate rows for both forms.
+[b]«Рассечение» / Laceration[/b] — перезарядка и расчёт для обеих форм. / Cooldown and separate rows for both forms.
 [img]https://raw.githubusercontent.com/tomas-light/shape-of-dreams-modes/main/mods/effect-breakdown/images/laceration-lobby.png[/img]
 
 [b]«Луч света» / Beam of Light[/b] — исцеление на себя 73% → 24% силы умений. / Self-healing 73% → 24% of Ability Power.

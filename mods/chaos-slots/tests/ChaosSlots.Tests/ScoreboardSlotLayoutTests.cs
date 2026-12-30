@@ -45,7 +45,7 @@ internal static class ScoreboardSlotLayoutTests
             float extra = ScoreboardSlotLayout.ExtraHeight(upper, SlotDiameter, MemoryHeight, StockFrameTop);
             Check(extra > 0f, $"The frame expands for {count} bonus slots.");
             float margin = StockFrameTop + extra - upper.Max(point => point.Y + SlotDiameter * 0.5f);
-            Check(margin > 6f, $"All {count} rings fit inside the frame with padding.");
+            Check(margin >= SlotDiameter * 0.5f, $"All {count} rings have at least half a socket above them.");
             for (int i = 1; i < upper.Count; i++)
             {
                 var left = upper[i - 1];

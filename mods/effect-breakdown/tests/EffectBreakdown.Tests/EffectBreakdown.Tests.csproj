@@ -8,8 +8,13 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/EffectBreakdown/EffectExpressions.cs" Link="EffectExpressions.cs" />
+    <Compile Include="../../src/EffectBreakdown/EffectVariants.cs" Link="EffectVariants.cs" />
     <Compile Include="../../src/EffectBreakdown/EffectDiscovery.cs" Link="EffectDiscovery.cs" />
+    <Compile Include="../../src/EffectBreakdown/FateHint.cs" Link="FateHint.cs" />
+    <Compile Include="../../src/EffectBreakdown/FateCache.cs" Link="FateCache.cs" />
     <Compile Include="../../src/EffectBreakdown/TooltipBreakdown.cs" Link="TooltipBreakdown.cs" />
+    <Compile Include="../../src/EffectBreakdown/DamageBreakdown.cs" Link="DamageBreakdown.cs" />
+    <Compile Include="../../src/EffectBreakdown/DamageScaling.cs" Link="DamageScaling.cs" />
     <Compile Include="../../../shared/TooltipText.cs" Link="TooltipText.cs" />
     <EmbeddedResource Include="../../src/EffectBreakdown/TooltipText.tsv" LogicalName="ShapeOfDreamsMods.TooltipText.tsv" />
     <Reference Include="Dew.Core" HintPath="$(GameManagedDir)\Dew.Core.dll" />

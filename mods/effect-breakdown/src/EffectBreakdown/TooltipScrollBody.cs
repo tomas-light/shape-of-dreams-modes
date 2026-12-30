@@ -17,6 +17,7 @@ namespace EffectBreakdown
 
         private RectTransform _viewport;
         private LayoutElement _viewportSize;
+        private Mask _mask;
         private RectTransform _content;
         private RectTransform _thumb;
         private TooltipPointerShield _pointerShield;
@@ -93,6 +94,8 @@ namespace EffectBreakdown
             int lastRow = Mathf.Min(shrine.transform.GetSiblingIndex(), actions.transform.GetSiblingIndex());
             return firstRow < lastRow ? new TooltipScrollBody(manager, layout, firstRow, lastRow) : null;
         }
+
+        internal void InvalidateLayout() => _needsLayout = true;
 
         internal bool UpdateLayout(RectTransform source, bool preferAbove)
         {
@@ -186,8 +189,6 @@ namespace EffectBreakdown
             _viewport = CreateRect("Effect Breakdown Scroll Area", _section.transform);
             _viewport.SetSiblingIndex(_firstRow);
             _viewportSize = _viewport.gameObject.AddComponent<LayoutElement>();
-            var mask = _viewport.gameObject.AddComponent<RectMask2D>();
-            mask.padding = new Vector4(0f, 0f, -12f, 0f);
 
             _content = CreateRect("Description Content", _viewport);
             _content.anchorMin = Vector2.up;
@@ -206,6 +207,12 @@ namespace EffectBreakdown
             foreach (RectTransform row in _rows)
                 row.SetParent(_content, false);
 
+            // The game recreates TMP rows during refresh. A stencil clips their first
+            // draw too, including sprite and fallback-font submeshes created mid-frame.
+            _viewport.gameObject.AddComponent<Image>().raycastTarget = false;
+            _mask = _viewport.gameObject.AddComponent<Mask>();
+            _mask.showMaskGraphic = false;
+
             _content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
             var scroll = _viewport.gameObject.AddComponent<ScrollRect>();
@@ -218,6 +225,7 @@ namespace EffectBreakdown
             _thumb = CreateRect("Scroll Position", _viewport);
             var image = _thumb.gameObject.AddComponent<Image>();
             image.color = new Color(0.68f, 0.77f, 0.9f, 0.7f);
+            image.maskable = false; // The thumb sits in the margin outside the text area.
             image.raycastTarget = false;
 
             _pointerShield = _frame.gameObject.AddComponent<TooltipPointerShield>();
@@ -262,7 +270,7 @@ namespace EffectBreakdown
         internal bool CanScrollWithMouse =>
             TooltipScrollPatch.MouseWheelRoutingAvailable &&
             Manager != null && Manager.isActiveAndEnabled && Manager.isShowing && CanScroll &&
-            DewInput.currentMode == InputMode.KeyboardAndMouse;
+            DewInput.currentMode == InputMode.KeyboardAndMouse && !TooltipScrollPatch.MovingEssence;
 
         internal bool CapturesMouse(Vector2 pointer) =>
             CanScrollWithMouse && !IsShrineSlotTooltip() && Contains(pointer);
@@ -305,6 +313,8 @@ namespace EffectBreakdown
             if (_viewport == null)
                 return;
 
+            // Notify every descendant before the rows leave the mask hierarchy.
+            _mask.enabled = false;
             for (int i = 0; i < _rows.Length; i++)
             {
                 _rows[i].SetParent(_section.transform, false);

@@ -51,10 +51,30 @@ namespace EffectBreakdown
 
         internal static bool MouseWheelRoutingAvailable => _mouseBindingFilterInstalled && _consumedInputFilterInstalled;
 
+        internal static bool MovingEssence
+        {
+            get
+            {
+                var edit = ManagerBase<EditSkillManager>.softInstance;
+                return edit != null && (IsDraggingEssence(edit) || edit.mode == EditSkillManager.ModeType.EquipGem);
+            }
+        }
+
+        // A despawned Unity object can still pass the CLR type check after EndDrag.
+        internal static bool IsDraggingEssence(EditSkillManager edit) =>
+            edit.draggingObject is Gem gem && gem != null && gem.isActive;
+
         [HarmonyPostfix]
         [HarmonyPatch(typeof(UI_TooltipManager), "Show")]
         private static void OnShow(UI_TooltipManager __instance)
         {
+            // Gamepad slot selection can show a tooltip directly, outside LateUpdate.
+            if (MovingEssence)
+            {
+                __instance.Hide();
+                return;
+            }
+
             GameObject section = __instance.skillTooltip.activeInHierarchy ? __instance.skillTooltip :
                 __instance.gemTooltip.activeInHierarchy ? __instance.gemTooltip : null;
             bool comparison = section == null;
@@ -75,6 +95,32 @@ namespace EffectBreakdown
                 Clear();
         }
 
+        [HarmonyPatch]
+        private static class RefreshDynamicRows
+        {
+            private static IEnumerable<MethodBase> TargetMethods()
+            {
+                yield return AccessTools.Method(typeof(UI_Tooltip_EquippedGemDescriber),
+                    nameof(UI_Tooltip_EquippedGemDescriber.OnSetup));
+                yield return AccessTools.Method(typeof(UI_Tooltip_SkillStarDescriber),
+                    nameof(UI_Tooltip_SkillStarDescriber.OnSetup));
+            }
+
+            private static void Prefix(UI_Tooltip_BaseObj __instance)
+            {
+                // OnEnable also runs before Show creates a new scroll body.
+                var manager = SingletonBehaviour<UI_TooltipManager>.softInstance;
+                if (manager == null || !ReferenceEquals(manager.currentObjects, __instance.currentObjects))
+                    return;
+
+                // These two lists destroy and recreate all their rows every refresh.
+                // Destroy is deferred, so exclude old rows from this frame's layout.
+                foreach (Transform row in __instance.transform)
+                    row.gameObject.SetActive(false);
+                _body?.InvalidateLayout();
+            }
+        }
+
         private static void UpdateHoveredTooltip(UI_TooltipManager manager)
         {
             if (_body?.Manager != manager || !CapturesMouse())
@@ -83,13 +129,21 @@ namespace EffectBreakdown
 
         [HarmonyPrefix]
         [HarmonyPatch(typeof(UI_TooltipManager), "LateUpdate")]
-        private static void BeforeLateUpdate(UI_TooltipManager __instance,
+        private static bool BeforeLateUpdate(UI_TooltipManager __instance,
             out (TooltipScrollBody Body, IShowTooltip Source, float Offset) __state)
         {
-            var body = _body;
             __state = default;
+            if (MovingEssence)
+            {
+                // Leave the hover refresh pending until the drop or cancellation.
+                if (__instance.isShowing)
+                    __instance.Hide();
+                return false;
+            }
+
+            var body = _body;
             if (body == null || body.Manager != __instance || !__instance.isShowing)
-                return;
+                return true;
 
             IShowTooltip source = __instance.lastTarget;
             UpdateBodyLayout(body, source);
@@ -113,6 +167,7 @@ namespace EffectBreakdown
                 __instance.UpdateTooltip();
             _holdingTooltip = overTooltip;
             __state = (body, source, body.ScrollOffset);
+            return true;
         }
 
         [HarmonyPostfix]
@@ -146,6 +201,9 @@ namespace EffectBreakdown
 
         private static TooltipScrollBody GetMouseWheelTarget()
         {
+            if (MovingEssence)
+                return null;
+
             int frame = Time.frameCount;
             if (_wheelTargetFrame != frame)
             {
@@ -348,7 +406,9 @@ namespace EffectBreakdown
         [HarmonyPatch(typeof(ControlManager), "UpdateInteractableFocus")]
         private static bool BeforeWorldFocus(ControlManager __instance)
         {
-            if (!CapturesMouse())
+            // Slots can be dragged without entering edit mode. In that case the
+            // game would also open a ground interaction panel under the cursor.
+            if (!MovingEssence && !CapturesMouse())
                 return true;
 
             SetFocusedInteractable(__instance, null, false);
@@ -477,9 +537,9 @@ namespace EffectBreakdown
 
         [HarmonyPrefix]
         [HarmonyPatch(typeof(EditSkillManager), nameof(EditSkillManager.EndDrag))]
-        private static void BeforeDrop(ref bool isCancel)
+        private static void BeforeDrop(EditSkillManager __instance, ref bool isCancel)
         {
-            if (!isCancel && CapturesMouse())
+            if (!isCancel && __instance.draggingObject is SkillTrigger && CapturesMouse())
                 isCancel = true;
         }
 

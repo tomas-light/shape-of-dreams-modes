@@ -21,6 +21,7 @@ namespace ChaosSlots
     {
         private const int FirstNativeCapacity = 2;
         private const float MemoryGap = 0.065f;
+        private const float FrameTopPadding = 0.24f;
         private const float RingGap = 0.04f;
         internal const int ThreeSlotGroup = SlotRules.BaseSlots - FirstNativeCapacity;
         internal const int FourSlotGroup = ThreeSlotGroup + 1;
@@ -73,7 +74,7 @@ namespace ChaosSlots
         {
             float extraHeight = 0f;
             foreach (var point in positions)
-                extraHeight = Math.Max(extraHeight, point.Y + diameter * 0.5f + memoryHeight * MemoryGap - stockFrameTop);
+                extraHeight = Math.Max(extraHeight, point.Y + diameter * 0.5f + memoryHeight * FrameTopPadding - stockFrameTop);
             return extraHeight;
         }
 

@@ -17,9 +17,15 @@ namespace EffectBreakdown
             _active = this;
         }
 
+        private void Update() => FateSync.Update();
+
         private void OnDestroy()
         {
             harmony.UnpatchAll(harmony.Id);
+            FateSync.Clear();
+            GroundDismantlePatch.Clear();
+            ScoreboardGemTooltip.Clear();
+            NotificationVisibilityPatch.RestorePreview();
             TooltipScrollPatch.Clear();
             if (_active == this)
                 _active = null;
